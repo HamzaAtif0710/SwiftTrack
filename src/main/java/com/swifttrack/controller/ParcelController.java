@@ -2,6 +2,7 @@ package com.swifttrack.controller;
 
 import com.swifttrack.model.Parcel;
 import com.swifttrack.repository.ParcelRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -49,13 +50,19 @@ public class ParcelController {
     }
 
     @GetMapping("/admin")
-    public String admin(Model model) {
+    public String admin(HttpSession session, Model model) {
+        if (!Boolean.TRUE.equals(session.getAttribute(AdminAuthController.ADMIN_SESSION_KEY))) {
+            return "redirect:/admin/login";
+        }
         model.addAttribute("parcels", repository.findAll());
         return "admin";
     }
 
     @PostMapping("/admin/update")
-    public String updateStatus(@RequestParam Long id, @RequestParam String status) {
+    public String updateStatus(@RequestParam Long id, @RequestParam String status, HttpSession session) {
+        if (!Boolean.TRUE.equals(session.getAttribute(AdminAuthController.ADMIN_SESSION_KEY))) {
+            return "redirect:/admin/login";
+        }
         Parcel parcel = repository.findById(id).orElseThrow();
         parcel.setStatus(status);
         repository.save(parcel);
