@@ -1,0 +1,157 @@
+:root {
+  --paper-base: #efe4ce;
+  --paper-edge: #d8c39e;
+  --ink-dark: #231f1a;
+  --ink-muted: #5c5246;
+  --draft-blue: #1f4e78;
+  --draft-rust: #8f3d2e;
+  --draft-olive: #3f5e42;
+  --grid-minor: rgba(31, 78, 120, 0.065);
+  --grid-major: rgba(31, 78, 120, 0.14);
+}
+
+body.drafting-sheet {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--paper-base);
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 250, 238, 0.45), rgba(168, 138, 92, 0.28) 100%),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+.sheet-header {
+  border-bottom: 2px solid var(--ink-dark);
+  background: rgba(247, 239, 222, 0.85);
+}
+
+.sheet-title {
+  font-family: "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.sheet-panel {
+  position: relative;
+  background: rgba(250, 244, 231, 0.9);
+  border: 1.5px solid var(--ink-dark);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 rgba(35, 31, 26, 0.14);
+}
+
+.sheet-panel::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(31, 78, 120, 0.35);
+  pointer-events: none;
+}
+
+.draft-label {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--draft-blue);
+}
+
+.form-control,
+.form-select,
+textarea.form-control {
+  background-color: #fbf6eb;
+  border: 1px solid #6e604f;
+  border-radius: 2px;
+  color: var(--ink-dark);
+  font-family: "Courier New", Courier, monospace;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea.form-control:focus {
+  background-color: #fffdf7;
+  border-color: var(--draft-blue);
+  box-shadow: 0 0 0 2px rgba(31, 78, 120, 0.18);
+}
+
+.btn-draft-primary {
+  background-color: var(--draft-blue);
+  border: 1px solid var(--ink-dark);
+  border-radius: 2px;
+  color: #fbf6eb;
+  font-family: "Courier New", Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-draft-primary:hover {
+  background-color: #163958;
+  color: #ffffff;
+}
+
+.btn-draft-accent {
+  background-color: var(--draft-rust);
+  border: 1px solid var(--ink-dark);
+  border-radius: 2px;
+  color: #fbf6eb;
+  font-family: "Courier New", Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-draft-accent:hover {
+  background-color: #6f2d21;
+  color: #ffffff;
+}
+
+.btn-draft-outline {
+  background-color: transparent;
+  border: 1px solid var(--ink-dark);
+  border-radius: 2px;
+  color: var(--ink-dark);
+  font-family: "Courier New", Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-draft-outline:hover {
+  background-color: rgba(35, 31, 26, 0.08);
+  color: var(--ink-dark);
+}
+
+.status-stamp {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--draft-olive);
+  color: var(--draft-olive);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transform: rotate(-1.5deg);
+}
+
+.table-draft {
+  background-color: #fbf6eb;
+  border-color: var(--ink-dark);
+}
+
+.table-draft th {
+  background-color: #e4d5b7;
+  color: var(--ink-dark);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  border-color: var(--ink-dark);
+}
+
+.table-draft td {
+  border-color: rgba(35, 31, 26, 0.35);
+  vertical-align: middle;
+}
